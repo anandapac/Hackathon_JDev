@@ -3,72 +3,178 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f9fbfa">
   <title>Meu Futuro Yoke</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
   <main class="page-wrapper">
-    <header class="app-header">
-      <img src="logo/logo.png" alt="Logo AJ1" class="brand-logo">
-      <h1 class="header-title">Meu Futuro Yoke</h1>
-      <p class="header-subtitle">
-        Olá! Para começar, conte pra gente: qual o seu maior sonho?
-      </p>
-    </header>
 
-    <section class="cards-container">
-      <button type="button" class="option-card">
-        <div class="icon-badge">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26a67d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            <path d="m9 12 2 2 4-4"></path>
-          </svg>
-        </div>
-        <div class="card-text-group">
-          <h2 class="card-title">Meu Futuro Tranquilo</h2>
-          <p class="card-subtitle">Para garantir sua aposentadoria.</p>
-        </div>
-      </button>
+    <!-- TELA 1: MEU FUTURO YOKE -->
+    <section id="welcome-screen" class="screen welcome-screen">
+      <header class="app-header">
+        <img src="logo/logo.png" alt="Logo AJ1" class="brand-logo">
+        <h1 class="header-title">Meu Futuro Yoke</h1>
+        <p class="header-subtitle">
+          Olá! Para começar, conte pra gente: qual o seu maior sonho?
+        </p>
+      </header>
 
-      <button type="button" class="option-card">
-        <div class="icon-badge">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26a67d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-            <polyline points="16 7 22 7 22 13"></polyline>
-          </svg>
-        </div>
-        <div class="card-text-group">
-          <h2 class="card-title">Meu Dinheiro Crescendo</h2>
-          <p class="card-subtitle">Para fazer seu dinheiro render mais.</p>
-        </div>
-      </button>
+      <div class="cards-container">
+        <button type="button" class="option-card" data-dream="Meu Futuro Tranquilo" aria-pressed="false">
+          <div class="icon-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26a67d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="card-text-group">
+            <h2 class="card-title">Meu Futuro Tranquilo</h2>
+            <p class="card-subtitle">Para garantir sua aposentadoria.</p>
+          </div>
+        </button>
 
-      <button type="button" class="option-card">
-        <div class="icon-badge">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26a67d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
+        <button type="button" class="option-card" data-dream="Meu Dinheiro Crescendo" aria-pressed="false">
+          <div class="icon-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26a67d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+              <polyline points="16 7 22 7 22 13"></polyline>
+            </svg>
+          </div>
+          <div class="card-text-group">
+            <h2 class="card-title">Meu Dinheiro Crescendo</h2>
+            <p class="card-subtitle">Para fazer seu dinheiro render mais.</p>
+          </div>
+        </button>
+
+        <button type="button" class="option-card" data-dream="Herança para Quem Você Ama" aria-pressed="false">
+          <div class="icon-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26a67d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <div class="card-text-group">
+            <h2 class="card-title">Herança para Quem Você Ama</h2>
+            <p class="card-subtitle">Para proteger o futuro da sua família.</p>
+          </div>
+        </button>
+      </div>
+
+      <footer class="step-footer">
+        <div class="step-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
         </div>
-        <div class="card-text-group">
-          <h2 class="card-title">Herança para Quem Você Ama</h2>
-          <p class="card-subtitle">Para proteger o futuro da sua família.</p>
-        </div>
-      </button>
+        <span class="step-text">Passo 1 de 3</span>
+      </footer>
     </section>
 
-    <footer class="step-footer">
-      <div class="step-dots">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
+    <!-- TELA 2: PLANEJE SEU FUTURO -->
+    <section id="form-screen" class="screen form-screen" hidden>
+      <header class="form-header">
+        <button type="button" id="back-button" class="back-button" aria-label="Voltar para a tela anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5"/>
+            <path d="m12 19-7-7 7-7"/>
+          </svg>
+        </button>
+        <h2 class="form-nav-title">Planeje seu futuro</h2>
+        <span class="header-space"></span>
+      </header>
+
+      <div class="form-progress">
+        <div class="progress-labels">
+          <span>Etapa 1 de 3</span>
+          <span id="selected-dream-badge" class="dream-badge"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
       </div>
-      <span class="step-text">Passo 1 de 3</span>
-    </footer>
+
+      <div class="form-content">
+        <h1 class="form-title">
+          Para começar, precisamos te conhecer melhor.
+        </h1>
+
+        <form id="future-form" novalidate>
+          <!-- IDADE -->
+          <div class="form-group">
+            <label for="age">Quantos anos você tem hoje?</label>
+            <input
+              type="number"
+              id="age"
+              name="age"
+              placeholder="Ex: 35"
+              min="1"
+              max="120"
+              step="1"
+              inputmode="numeric"
+            >
+            <small class="error-message"></small>
+          </div>
+
+          <!-- TEMPO DE CONTRIBUIÇÃO -->
+          <div class="form-group">
+            <div class="label-with-info">
+              <label for="contribution">Há quanto tempo você contribui?</label>
+              <button
+                type="button"
+                id="info-button"
+                class="info-button"
+                aria-label="Informações sobre o tempo de contribuição"
+                aria-describedby="info-tooltip"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 16v-4"/>
+                  <path d="M12 8h.01"/>
+                </svg>
+              </button>
+              <span id="info-tooltip" class="info-tooltip" role="tooltip">
+                Informe há quantos anos você contribui (ou 0 se ainda não começou).
+              </span>
+            </div>
+
+            <input
+              type="number"
+              id="contribution"
+              name="contribution"
+              placeholder="Ex: 10"
+              min="0"
+              step="0.5"
+              inputmode="decimal"
+            >
+            <small class="error-message"></small>
+          </div>
+
+          <!-- VALOR DESEJADO -->
+          <div class="form-group">
+            <label for="desired-income">Quanto você gostaria de receber por mês no futuro?</label>
+            <input
+              type="text"
+              id="desired-income"
+              name="desired-income"
+              placeholder="R$ 5.000,00"
+              inputmode="numeric"
+            >
+            <small class="error-message"></small>
+          </div>
+
+          <button type="submit" class="continue-button">
+            Continuar
+          </button>
+        </form>
+      </div>
+    </section>
+
   </main>
 
+  <script src="script.js"></script>
 </body>
 </html>

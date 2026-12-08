@@ -62,12 +62,10 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center; /* Centraliza todo o conteúdo verticalmente */
-  align-items: flex-start; /* Mantém os textos alinhados à esquerda */
   background-color: #ffffff;
   border: 1px solid #eef2f0;
   border-radius: 16px;
   padding: 24px 20px;
-  text-align: left;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
   transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;

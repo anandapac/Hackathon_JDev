@@ -20,6 +20,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let selectedDream = '';
 
+  function resetFutureForm() {
+    futureForm.reset();
+    [ageInput, contributionInput, desiredIncomeInput].forEach((input) => {
+      clearError(input);
+    });
+    infoTooltip.classList.remove('visible');
+  }
+
   // Função para alternar entre telas
   function goToScreen(targetScreen) {
     if (targetScreen === 'form') {
@@ -27,6 +35,9 @@ document.addEventListener('DOMContentLoaded', () => {
       formScreen.hidden = false;
       ageInput.focus();
     } else {
+      resetFutureForm();
+      selectedDream = '';
+      selectedDreamBadge.textContent = '';
       formScreen.hidden = true;
       welcomeScreen.hidden = false;
     }
@@ -40,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
         c.setAttribute('aria-pressed', 'false');
       });
 
+      resetFutureForm();
       card.classList.add('selected');
       card.setAttribute('aria-pressed', 'true');
 
@@ -143,5 +155,6 @@ document.addEventListener('DOMContentLoaded', () => {
     alert(
       `Dados salvos!\n\nObjetivo: ${payload.objetivo}\nIdade: ${payload.idade} anos\nContribuição: ${payload.tempoContribuicao} anos\nRenda desejada: ${desiredIncomeInput.value}`
     );
+    resetFutureForm();
   });
 });

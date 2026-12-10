@@ -5,26 +5,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const successionScreen = document.getElementById('succession-screen');
 
   const dreamCards = document.querySelectorAll('.option-card');
+  const dreamBadges = document.querySelectorAll('.dream-badge');
 
   const backButton = document.getElementById('back-button');
-  const selectedDreamBadge = document.getElementById('selected-dream-badge');
   const futureForm = document.getElementById('future-form');
   const ageInput = document.getElementById('age');
   const contributionInput = document.getElementById('contribution');
   const desiredIncomeInput = document.getElementById('desired-income');
 
   const backButton3 = document.getElementById('back-button-3');
-  const selectedDreamBadge3 = document.getElementById('selected-dream-badge-3');
   const goalForm = document.getElementById('goal-form');
   const segmentButtons = document.querySelectorAll('.segment-btn');
 
   const backButton4 = document.getElementById('back-button-4');
-  const selectedDreamBadge4 = document.getElementById('selected-dream-badge-4');
 
   const infoButton = document.getElementById('info-button');
   const infoTooltip = document.getElementById('info-tooltip');
 
   let selectedDream = '';
+
+  function setDreamBadges(text) {
+    dreamBadges.forEach((badge) => {
+      badge.textContent = text;
+    });
+  }
 
   function resetFutureForm() {
     futureForm.reset();
@@ -53,9 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
       resetFutureForm();
       resetGoalForm();
       selectedDream = '';
-      selectedDreamBadge.textContent = '';
-      selectedDreamBadge3.textContent = '';
-      selectedDreamBadge4.textContent = '';
+      setDreamBadges('');
     }
   }
 
@@ -66,14 +68,11 @@ document.addEventListener('DOMContentLoaded', () => {
         c.setAttribute('aria-pressed', 'false');
       });
 
-      resetFutureForm();
       card.classList.add('selected');
       card.setAttribute('aria-pressed', 'true');
 
       selectedDream = card.dataset.dream || '';
-      selectedDreamBadge.textContent = selectedDream;
-      selectedDreamBadge3.textContent = selectedDream;
-      selectedDreamBadge4.textContent = selectedDream;
+      setDreamBadges(selectedDream);
 
       setTimeout(() => {
         card.classList.remove('selected');
@@ -159,14 +158,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!isValid) return;
 
-    const payload = {
-      objetivo: selectedDream,
-      idade: age,
-      tempoContribuicao: contribution,
-      rendaDesejada: desiredIncome
-    };
-
-    console.log('Dados coletados:', payload);
     goToScreen('goal');
   });
 

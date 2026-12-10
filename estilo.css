@@ -295,7 +295,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 20px;
 }
 
 .form-group {
@@ -420,6 +420,7 @@ body {
 .continue-button:active {
   transform: translateY(0);
 }
+
 .segmented-control {
   display: flex;
   background-color: #e6e6e6;
@@ -449,41 +450,6 @@ body {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
-#future-form,
-#goal-form {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.abas {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  background-color: #e4e6e5;
-  border-radius: 12px;
-  padding: 5px;
-}
-
-.aba {
-  appearance: none;
-  border: none;
-  background: transparent;
-  height: 40px;
-  border-radius: 9px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #5c6662;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.aba.ativa {
-  background-color: #ffffff;
-  color: #1a1d1f;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
-}
-
 .campo {
   display: flex;
   align-items: center;
@@ -510,7 +476,6 @@ body {
   background: transparent;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #1a1d1f;
 }
 
 .campo input:focus {

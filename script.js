@@ -34,6 +34,13 @@ document.addEventListener('DOMContentLoaded', () => {
     infoTooltip.classList.remove('visible');
   }
 
+  function resetGoalForm() {
+    goalForm.reset();
+    segmentButtons.forEach((button) => {
+      button.classList.toggle('active', button.dataset.type === 'rendimento');
+    });
+  }
+
   function goToScreen(targetScreen) {
     welcomeScreen.hidden = targetScreen !== 'welcome';
     formScreen.hidden = targetScreen !== 'form';
@@ -44,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ageInput.focus();
     } else if (targetScreen === 'welcome') {
       resetFutureForm();
+      resetGoalForm();
       selectedDream = '';
       selectedDreamBadge.textContent = '';
       selectedDreamBadge3.textContent = '';
@@ -77,7 +85,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   backButton.addEventListener('click', () => goToScreen('welcome'));
-  backButton3.addEventListener('click', () => goToScreen('form'));
+  backButton3.addEventListener('click', () => {
+    resetGoalForm();
+    goToScreen('form');
+  });
   backButton4.addEventListener('click', () => goToScreen('goal'));
 
   infoButton.addEventListener('click', (e) => {

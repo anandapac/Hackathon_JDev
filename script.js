@@ -1,12 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Telas
   const welcomeScreen = document.getElementById('welcome-screen');
   const formScreen = document.getElementById('form-screen');
+  const goalScreen = document.getElementById('goal-screen');
+  const successionScreen = document.getElementById('succession-screen');
 
-  // Elementos da Tela 1
   const dreamCards = document.querySelectorAll('.option-card');
 
-  // Elementos da Tela 2
   const backButton = document.getElementById('back-button');
   const selectedDreamBadge = document.getElementById('selected-dream-badge');
   const futureForm = document.getElementById('future-form');
@@ -14,7 +13,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const contributionInput = document.getElementById('contribution');
   const desiredIncomeInput = document.getElementById('desired-income');
 
-  // Tooltip de ajuda
+  const backButton3 = document.getElementById('back-button-3');
+  const selectedDreamBadge3 = document.getElementById('selected-dream-badge-3');
+  const goalForm = document.getElementById('goal-form');
+  const segmentButtons = document.querySelectorAll('.segment-btn');
+
+  const backButton4 = document.getElementById('back-button-4');
+  const selectedDreamBadge4 = document.getElementById('selected-dream-badge-4');
+
   const infoButton = document.getElementById('info-button');
   const infoTooltip = document.getElementById('info-tooltip');
 
@@ -28,22 +34,23 @@ document.addEventListener('DOMContentLoaded', () => {
     infoTooltip.classList.remove('visible');
   }
 
-  // Função para alternar entre telas
   function goToScreen(targetScreen) {
+    welcomeScreen.hidden = targetScreen !== 'welcome';
+    formScreen.hidden = targetScreen !== 'form';
+    goalScreen.hidden = targetScreen !== 'goal';
+    successionScreen.hidden = targetScreen !== 'succession';
+
     if (targetScreen === 'form') {
-      welcomeScreen.hidden = true;
-      formScreen.hidden = false;
       ageInput.focus();
-    } else {
+    } else if (targetScreen === 'welcome') {
       resetFutureForm();
       selectedDream = '';
       selectedDreamBadge.textContent = '';
-      formScreen.hidden = true;
-      welcomeScreen.hidden = false;
+      selectedDreamBadge3.textContent = '';
+      selectedDreamBadge4.textContent = '';
     }
   }
 
-  // Clique nos cards da Tela 1 -> salva escolha, limpa seleção e avança para Tela 2
   dreamCards.forEach((card) => {
     card.addEventListener('click', () => {
       dreamCards.forEach((c) => {
@@ -57,6 +64,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       selectedDream = card.dataset.dream || '';
       selectedDreamBadge.textContent = selectedDream;
+      selectedDreamBadge3.textContent = selectedDream;
+      selectedDreamBadge4.textContent = selectedDream;
 
       setTimeout(() => {
         card.classList.remove('selected');
@@ -67,12 +76,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Botão Voltar na Tela 2 -> retorna para Tela 1
-  backButton.addEventListener('click', () => {
-    goToScreen('welcome');
-  });
+  backButton.addEventListener('click', () => goToScreen('welcome'));
+  backButton3.addEventListener('click', () => goToScreen('form'));
+  backButton4.addEventListener('click', () => goToScreen('goal'));
 
-  // Abrir/fechar tooltip do campo de tempo de contribuição
   infoButton.addEventListener('click', (e) => {
     e.stopPropagation();
     infoTooltip.classList.toggle('visible');
@@ -84,7 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Máscara de moeda BRL no campo de renda desejada
   desiredIncomeInput.addEventListener('input', (e) => {
     const digits = e.target.value.replace(/\D/g, '');
     if (!digits) {
@@ -98,7 +104,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Helpers de validação
   function setError(input, message) {
     const group = input.closest('.form-group');
     const errorEl = group.querySelector('.error-message');
@@ -117,7 +122,6 @@ document.addEventListener('DOMContentLoaded', () => {
     input.addEventListener('input', () => clearError(input));
   });
 
-  // Validação e envio do formulário da Tela 2
   futureForm.addEventListener('submit', (e) => {
     e.preventDefault();
     let isValid = true;
@@ -152,9 +156,18 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     console.log('Dados coletados:', payload);
-    alert(
-      `Dados salvos!\n\nObjetivo: ${payload.objetivo}\nIdade: ${payload.idade} anos\nContribuição: ${payload.tempoContribuicao} anos\nRenda desejada: ${desiredIncomeInput.value}`
-    );
-    resetFutureForm();
+    goToScreen('goal');
+  });
+
+  segmentButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      segmentButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  goalForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    goToScreen('succession');
   });
 });

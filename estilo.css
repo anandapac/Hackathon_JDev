@@ -48,6 +48,9 @@ body {
   }
 }
 
+/* =========================================
+   TELA 1: WELCOME
+   ========================================= */
 .welcome-screen {
   justify-content: space-between;
   gap: clamp(18px, 3vh, 28px);
@@ -192,6 +195,9 @@ body {
   color: #7d8783;
 }
 
+/* =========================================
+   TELAS 2, 3 E 4: FORMULÁRIOS E SUCESSÃO
+   ========================================= */
 .form-screen {
   gap: clamp(16px, 2.5vh, 22px);
 }
@@ -225,6 +231,14 @@ body {
 
 .back-button:focus {
   outline: none;
+}
+
+.menu-button {
+  justify-content: flex-end;
+}
+
+.menu-button:hover {
+  transform: none;
 }
 
 .form-nav-title {
@@ -301,6 +315,7 @@ body {
 .form-group {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
 }
 
 .form-group label {
@@ -385,7 +400,8 @@ body {
   box-shadow: 0 0 0 3px rgba(38, 166, 125, 0.12);
 }
 
-.form-group.has-error input {
+.form-group.has-error input,
+.form-group.has-error .input-wrapper {
   border-color: #d9383a;
 }
 
@@ -408,6 +424,7 @@ body {
   font-size: 0.98rem;
   font-weight: 700;
   cursor: pointer;
+  flex-shrink: 0;
   box-shadow: 0 6px 16px rgba(38, 166, 125, 0.22);
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
@@ -520,4 +537,261 @@ body {
   font-size: clamp(0.82rem, 1.8vh, 0.9rem);
   line-height: 1.5;
   color: #5c6662;
+}
+
+/* =========================================
+   TELA 5: RESULTADOS (CARDS DE PLANOS)
+   ========================================= */
+.results-content,
+.register-content {
+  overflow-y: auto;
+  padding: 2px 2px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.results-content::-webkit-scrollbar,
+.register-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.results-content::-webkit-scrollbar-thumb,
+.register-content::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 999px;
+}
+
+.resumo-simulacao {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #475569;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.resumo-simulacao strong {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.card-plano {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #DCFCE7;
+  color: #16A34A;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.card-plano h2,
+.card-plano .plan-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 4px;
+}
+
+.descricao {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #64748B;
+  margin-bottom: 12px;
+}
+
+.info-linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.icone-box {
+  width: 28px;
+  height: 28px;
+  background-color: #F1F5F9;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-texto {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-texto .label {
+  font-size: 9.5px;
+  color: #64748B;
+}
+
+.info-texto .valor {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.btn-detalhes {
+  width: 100%;
+  background-color: #E2E8F0;
+  color: #1E293B;
+  border: none;
+  border-radius: 6px;
+  padding: 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background-color 0.2s;
+}
+
+.btn-detalhes:hover {
+  background-color: #CBD5E1;
+}
+
+.footer-acao {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #E2E8F0;
+  flex-shrink: 0;
+}
+
+.btn-primario {
+  width: 100%;
+  background-color: #0F2942;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primario:hover {
+  background-color: #1A3C5E;
+}
+
+/* =========================================
+   TELA 6: FORMULÁRIO DE CADASTRO
+   ========================================= */
+.form-cadastro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1;
+}
+
+.form-cadastro .form-group {
+  gap: 4px;
+}
+
+.form-cadastro .form-group label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0F172A;
+  margin-bottom: 0;
+}
+
+.form-cadastro .error-message:empty {
+  display: none;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 0 10px;
+  height: 36px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-wrapper:focus-within {
+  border-color: #26a67d;
+  box-shadow: 0 0 0 2px rgba(38, 166, 125, 0.14);
+}
+
+.input-icone {
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.input-wrapper input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0F172A;
+  box-shadow: none;
+}
+
+.input-wrapper input:focus {
+  border: none;
+  box-shadow: none;
+}
+
+.input-wrapper input::placeholder {
+  color: #94A3B8;
+}
+
+.btn-olho {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+}
+
+.btn-olho:hover {
+  color: #0F172A;
+}
+
+.acoes-cadastro {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.link-login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.link-login-wrapper a {
+  text-decoration: none;
+  color: #26a67d;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.link-login-wrapper a:hover {
+  text-decoration: underline;
 }
